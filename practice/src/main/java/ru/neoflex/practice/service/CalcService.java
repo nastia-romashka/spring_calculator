@@ -4,12 +4,14 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import ru.neoflex.practice.model.CalcTabModel;
 import ru.neoflex.practice.repository.CalcRepository;
+import java.util.List;
+
 
 @Service
 @RequiredArgsConstructor
 public class CalcService {
 
-    private final CalcRepository repository;
+    private final CalcRepository repo;
 
     public Integer plus(Integer a, Integer b) {
         return saveAndReturnResult(a, b, "plus", a + b);
@@ -25,7 +27,11 @@ public class CalcService {
         model.setB(b);
         model.setOperation(operation);
         model.setResult(result);
-        repository.save(model);
+        repo.save(model);
         return result;
+    }
+
+    public List<CalcTabModel> getAllCalculations() {
+        return repo.findAll();
     }
 }
